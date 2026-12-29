@@ -396,22 +396,23 @@ a.act{text-decoration:none}
 <p class="pills"><span class="pill">Coming soon</span></p>
 <h1>Retirement</h1>
 <p class="tag">What will my retirement bring in this year?</p>
-<p class="line">Several incomes at once, the real payday for each, and how long savings last.</p>
+<p class="line">Several incomes at once, what Medicare and tax take, the real payday for each, and how long savings last.</p>
 </div>
 <div class="askbox" id="request"><p class="lead">Ask for it, and we&rsquo;ll tell you when it opens.</p><form class="capture ask" data-work="Retirement" ><span class="mail"><input type="email" name="email" required autocomplete="email" enterkeyhint="send" placeholder="Enter your email" aria-label="Your email"><button type="submit" aria-label="Ask for it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button></span><input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></form><p class="muted promise">We&rsquo;ll use your email only to tell you when it opens. <a href="https://www.magnitude.money/privacy-policy">Privacy</a></p><p class="capture-done" role="status" hidden></p></div>
 <div class="codetabs"><span class="eg">An example</span><span class="preview">NOT A FORECAST</span></div><div class="code"><div><span>You put in</span><button type="button">Copy</button></div><pre>What will my retirement bring in this year?
-A public pension, a small one from work and some savings</pre><div><span>You get back</span></div><pre>$25,140  Social Security
-$10,800  Pension
- $8,400  IRA withdrawal
--$2,435  Held back before it reaches you
+Social Security, a small pension and some savings</pre><div><span>You get back</span></div><pre>$25,140  Social Security
+$11,292  Pension
+$10,584  IRA withdrawal
+-$2,435  Medicare Part B
+  -$261  Federal income tax, worked out
 
-$41,905  What you keep
-$40,225  In a low year
-$43,585  In a high year
+$44,321  What you keep
+$42,464  In a low year
+$46,046  In a high year
 
 When it lands
  $1,892  Jan 21, 2026
-   $900  Jan 2, 2026</pre></div>
+   $941  Jan 2, 2026</pre></div>
 <p class="heroacts"><a class="act" href="https://yearyield.dev/">See every industry</a></p>
 </main>
 <footer class="foot"><span class="made"><svg viewBox="0 0 77 44" fill="currentColor" aria-hidden="true"><path d="M0 44L25.4033 0L38.1051 22L25.4033 44Z"/><path d="M38.1051 22L50.8066 0L76.2101 44L50.8069 44Z"/></svg><span>© 2026 · Made by <a href="https://inc.magnitude.money">Magnitude</a> · <span class="lic-inline">Apache 2 license <button type="button" class="info" aria-expanded="false" aria-controls="lic-foot" aria-label="About the Apache 2 license" data-stay><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></button></span></span></span><div class="def lic-def" id="lic-foot" hidden><p>Use it, change it and share it, commercially too. In return:</p><ul><li>Keep the copyright notice and a copy of the license.</li><li>Credit the authors: keep the attributions in the NOTICE file.</li><li>Mark the files you change.</li><li>Don&rsquo;t use Magnitude&rsquo;s names or marks to promote your work.</li><li>Each contributor licenses you any patent of theirs the code needs; that ends if you sue claiming the code infringes a patent.</li><li>It comes as is, with no warranty.</li></ul><a href="https://www.apache.org/licenses/LICENSE-2.0">Read the license</a></div></footer>
@@ -528,5 +529,10 @@ function post(path,body){return fetch('https://www.magnitude.money/api/forms/yea
 post('respond',{email:email,website:f.elements.website.value}).then(function(r){return post('answer',{response_id:r.response_id,question_id:'04187635-5e02-4110-924c-81b9ec177b14',answer_value:work,is_final:true})})
 .then(function(){f.hidden=true;say.textContent='Thanks. We’ll email you when it opens.'},function(s){b.disabled=false;say.textContent=s===429?'That’s a lot of requests. Try again in a minute.':'That didn’t go through. Please try again.'})
 .then(function(){say.hidden=false})})});
+</script><script>
+if(window.self!==window.top)document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest("a[href]");
+ if(!a||!/^https?:$/.test(a.protocol)||a.host===location.host||/(^|\.)yearyield\.dev$/.test(a.hostname))return;
+ a.target="_blank";a.rel="noopener"},true);
 </script>
 </body></html>
